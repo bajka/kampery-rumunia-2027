@@ -26,6 +26,16 @@ main,.in{max-width:920px;margin:0 auto;padding:0 16px}
 h1,h2,h3,.pr b{font-family:Bahnschrift,"DIN Alternate","Roboto Condensed",system-ui,sans-serif}
 h1{margin:0;color:var(--head);font-size:clamp(2.3rem,6.2vw,4.4rem);line-height:1;letter-spacing:-.015em;text-wrap:balance}
 h2{font-size:1.25rem;margin:32px 0 4px}
+.dd{position:relative;margin:0}
+.dd summary{min-height:46px;padding:0 12px;background:var(--card);border:1px solid var(--line);border-radius:8px;color:inherit;font-weight:400;list-style:none;gap:8px;white-space:nowrap}
+.dd summary::-webkit-details-marker{display:none}.dd summary::before,.dd[open] summary::before{content:none}.dd summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.dd.on summary{background:var(--sign);color:var(--on);border-color:var(--sign);font-weight:600}
+.dp{position:absolute;right:0;top:calc(100% + 6px);z-index:5;width:min(560px,92vw);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;box-shadow:0 10px 30px rgb(0 0 0/.22)}
+.dp p{margin:0 0 6px;color:var(--mute);font-size:.9rem}.dg{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.dg .i{color:var(--sea)}
+.act{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:14px}.act[hidden]{display:none}
+.clr{font:inherit;font-weight:600;color:var(--ok);background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}.clr:hover{border-color:var(--ok)}.clr:focus-visible{outline:3px solid #e0a100;outline-offset:-3px}
+@media (max-width:759px){.dd{width:100%}.dd summary{width:max-content}.dp{position:static;width:100%;margin-top:8px;box-shadow:none}}
+@media (max-width:480px){.dg{grid-template-columns:1fr}}
 .part{margin-top:34px;padding:14px 18px;border-radius:10px;background:var(--okbg);color:var(--ok)}
 .part h2{margin:0;font-size:1.45rem}.part p{margin:4px 0 0;color:var(--ink);max-width:68ch}
 .part.un{background:var(--waitbg);color:var(--wait);margin-top:52px}
@@ -111,7 +121,7 @@ footer{color:var(--mute);padding:28px 0 40px;font-size:.9rem}
 <fieldset><legend>Na ile</legend><div class="seg"><label><input type="radio" name="d" value="14" checked><span>14 dni</span></label><label><input type="radio" name="d" value="10"><span>10 dni</span></label></div></fieldset>
 <label><span class="lab">Kolejność</span><select name="o"><option value="w">najlepiej dopasowane</option><option value="p">od najtańszych</option><option value="k">od najbliższych</option></select></label>
 <label><span class="lab">Rodzaj</span><select name="t"><option value="">wszystkie</option><option value="PREMIUM">premium</option><option value="4x4">4x4</option><option value="G">samowystarczalne</option></select></label>
-<label class="chk"><input type="checkbox" name="a"><span>tylko automat</span></label>
+<div><span class="lab" id="dl">Wyposażenie</span><details class="dd" id="dd"><summary aria-labelledby="dl dc"><span id="dc">dowolne</span></summary><div class="dp"><p>Zostaną tylko kampery, które mają wszystko, co zaznaczysz.</p><div class="dg" id="dg"></div></div></details></div>
 </form></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-g" viewBox="0 0 24 24"><path d="M12 3 3 20h18L12 3Z"/><path d="M12 11 8 20h8l-4-9Z" fill="currentColor"/></symbol><symbol id="i-s" viewBox="0 0 24 24"><path d="M6 11h12l3 9H3l3-9ZM12 11v9M4.6 15.5h14.8"/><path d="M12 2v2M7 3.5 8.2 5M17 3.5 15.8 5M9 8a3 3 0 0 1 6 0"/></symbol><symbol id="i-b" viewBox="0 0 24 24"><path d="M3 7h18v12H3ZM6 7V4h3v3M15 7V4h3v3M6.5 13h4M13.500 13h4M15.500 11v4"/></symbol><symbol id="i-p" viewBox="0 0 24 24"><path d="M8 3v5M16 3v5M5 8h14v3a7 7 0 0 1-14 0V8ZM12 18v4"/></symbol><symbol id="i-w" viewBox="0 0 24 24"><path d="M12 3c4 5 6.500 8 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 11 8 8 12 3Z"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 2.500-4L22 19H2Z"/></symbol><symbol id="i-q" viewBox="0 0 24 24"><path d="m12 3 2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8L12 3Z"/></symbol><symbol id="i-k" viewBox="0 0 24 24"><path d="M5 4v16M12 4v16M19 4v8H5"/></symbol><symbol id="i-y" viewBox="0 0 24 24"><path d="M4 5h16v15H4ZM4 10h16M8 3v4M16 3v4"/></symbol><symbol id="i-d" viewBox="0 0 24 24"><path d="M8 3 4 21M16 3l4 18M12 4v3M12 10.500v3M12 17v3"/></symbol><symbol id="i-l" viewBox="0 0 24 24"><path d="M3 6v13M3 16h18v3M21 16v-3a3 3 0 0 0-3-3h-7v6M5.500 11.500a1.800 1.800 0 1 0 3.600 0 1.800 1.800 0 0 0-3.600 0Z"/></symbol></svg>
 <main>
@@ -119,8 +129,8 @@ footer{color:var(--mute);padding:28px 0 40px;font-size:.9rem}
 <form class="wg" id="wg"><details id="wd"><summary>Ustal, co jest ważne</summary>
 <p class="sub">0 znaczy, że nie ma znaczenia, 3 że jest najważniejsze. Lista od razu się układa, a każdy kamper dostaje ocenę do 100. Jeśli właściciel czegoś nie podał, liczymy to jako brak.</p>
 <div class="wr" id="wr"></div>
-<div class="wf"><span class="lab">Pokaż tylko</span><label class="chk"><input type="checkbox" name="two"><span>potwierdzone dwa naraz</span></label><label class="chk"><input type="checkbox" name="near"><span>odbiór do 60 km</span></label><label class="chk"><input type="checkbox" name="inv"><span>z przetwornicą</span></label><label class="chk"><input type="checkbox" name="nol"><span>bez limitu km</span></label></div>
 <div class="wb"><button type="button" id="cp">Kopiuj link z moimi ustawieniami</button><button type="button" id="rs">Przywróć domyślne</button><span id="ms" role="status"></span></div></details></form>
+<div class="act" id="act" hidden><span id="at" role="status"></span><button type="button" class="clr" id="cl">Wyczyść filtry</button></div>
 <div class="part"><h2 id="h-o">Potwierdzone z właścicielem</h2><p>Właściciel odpisał nam mailem albo na OLX i podał konkretną cenę i termin.</p></div>
 <section aria-labelledby="h-o"><p class="sub" id="s-o"></p><ul class="list" id="l-o"></ul></section>
 <div class="part un"><h2>Ceny z internetu, niepewne</h2><p>Tu właściciel nie odpisał albo nie potwierdził ceny. Kwoty są z ogłoszeń i cenników, głównie z 2026 r., i nie wiemy, czy kampery są wolne.</p></div>
@@ -197,10 +207,34 @@ function item(o, n, d, sc) {
   det.append(dl); const l = el('a', '', 'Zobacz ogłoszenie'); l.href = o.url; l.target = '_blank'; l.rel = 'noopener noreferrer'; det.append(l); li.append(det);
   return li;
 }
+// ---------- filtr wyposażenia: przy dwóch kamperach warunek muszą spełniać oba ----------
+const both = (x, n) => !!x && (n === 1 || x[0] !== '1 z 2');
+const Q = [
+  ['g', 'g', 'samowystarczalny', (o) => !!o.e.g],
+  ['s', 's', 'panel solarny', (o, n) => both(o.e.s, n)],
+  ['b', 'b', 'akumulator, znana pojemność', (o, n) => both(o.e.b, n) && /\d/.test(o.e.b[0])],
+  ['p', 'p', 'przetwornica 230 V', (o, n) => both(o.e.p, n)],
+  ['w', 'w', 'woda, min. 100 l', (o) => !!o.e.w && parseInt(o.e.w[0], 10) >= 100],
+  ['x', 'x', 'napęd 4x4', (o) => o.t === '4x4'],
+  ['q', 'q', 'premium', (o) => o.t === 'PREMIUM'],
+  ['k', 'k', 'automat', (o, n) => /^automat/.test(o.sk) && !/manual/.test(o.sk) || n === 1 && /^jeden/.test(o.sk)],
+  ['y', 'y', 'rocznik 2024 lub nowszy', (o, n) => { const y = (o.y.match(/20\d\d/g) || []).map(Number); return y.length ? (n === 1 ? Math.max(...y) : Math.min(...y)) >= 2024 : /^(now|najnow)/.test(o.y); }],
+  ['d', 'd', 'bez limitu km', (o) => /^bez limitu/.test(o.lim)],
+  ['l', 'l', 'min. 5 miejsc do spania', (o) => o.b >= 5],
+  ['o', '', 'odbiór do 60 km', (o) => o.km <= FAR],
+  ['2', '', 'potwierdzone dwa naraz', (o) => !!o.two]];
+for (const [k, ic, t] of Q) {
+  const l = el('label', 'chk'), i = el('input'); i.type = 'checkbox'; i.name = 'q'; i.value = k; l.append(i);
+  if (ic) { const g = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); g.setAttribute('class', 'i'); g.setAttribute('aria-hidden', 'true'); u.setAttribute('href', '#i-' + ic); g.append(u); l.append(g); }
+  l.append(el('span', '', t)); $('#dg').append(l);
+}
 const open = new Set();
 function draw() {
   const f = new FormData(form), n = +f.get('n'), d = +f.get('d'), i = d === 14 ? 1 : 0;
-  const all = D.filter((o) => (n === 1 || !o.no2) && (!f.get('t') || (f.get('t') === 'G' ? o.e.g : o.t === f.get('t'))) && (!f.get('a') || /^automat/.test(o.sk)) && (!wg.elements.near.checked || o.km <= FAR) && (!wg.elements.two.checked || o.two) && (!wg.elements.inv.checked || o.e.p) && (!wg.elements.nol.checked || /^bez limitu/.test(o.lim)));
+  const pick = f.getAll('q'), fit = (n) => D.filter((o) => (n === 1 || !o.no2) && (!f.get('t') || (f.get('t') === 'G' ? o.e.g : o.t === f.get('t'))) && Q.every(([k, , , t]) => !pick.includes(k) || t(o, n))), all = fit(n);
+  const names = Q.filter(([k]) => pick.includes(k)).map((q) => q[2]);
+  $('#dd').classList.toggle('on', !!pick.length); $('#dc').textContent = pick.length ? (pick.length === 1 ? names[0] : 'wybrano ' + pick.length) : 'dowolne';
+  $('#act').hidden = !pick.length; $('#at').textContent = names.join(' + ') + ': ' + plural(all.length) + (n === 2 && !all.length && fit(1).length ? ' na dwa kampery, a na jeden: ' + fit(1).length + '. Przełącz u góry na „Jeden”.' : '');
   const ws = weights(), sum = ws.reduce((a, b) => a + b, 0), min = Math.min(...D.filter((o) => o.s === 'offer' && (n === 1 || !o.no2)).map((o) => price(o, n, i).v ?? 1e9));
   const S = new Map(); if (sum && f.get('o') === 'w') for (const o of all) { const q = parts(o, n, i, min); S.set(o, { t: Math.round(W.reduce((a, [k], j) => a + q[k] * ws[j], 0) / sum * 100), x: W.filter((_, j) => ws[j]).map(([k, t]) => t.toLowerCase() + ' ' + Math.round(q[k] * 100) + '%').join(', ') }); }
   const pv = (o) => price(o, n, i).v ?? 1e9, key = f.get('o') === 'k' ? (o) => o.km : S.size ? (o) => -S.get(o).t : pv;
@@ -214,16 +248,25 @@ function draw() {
   }
 }
 // wagi i filtry są też w adresie, żeby każdy mógł wysłać swoje ustawienia
-const wg = $('#wg'), BOX = ['near', 'inv', 'nol', 'two'];
+const wg = $('#wg');
 for (const [k, t, v] of W) {
   const fs = el('fieldset'), sg = el('div', 'seg'); fs.append(el('legend', '', t));
   for (let j = 0; j < 4; j++) { const l = el('label'), r = el('input'); r.type = 'radio'; r.name = 'w' + k; r.value = j; r.defaultChecked = j === v; l.append(r, el('span', '', j)); sg.append(l); }
   fs.append(sg); $('#wr').append(fs);
 }
 const weights = () => W.map(([k]) => +wg.elements['w' + k].value);
-const state = () => '#w=' + weights().join('') + BOX.map((b) => +wg.elements[b].checked).join('') + form.elements.n.value + '-' + form.elements.d.value + (form.elements.a.checked ? 'a' : '');
-const hm = location.hash.match(/^#w=([0-3]{7})([01]{3,4})([12])-(10|14)(a?)$/);
-if (hm) { W.forEach(([k], j) => { wg.elements['w' + k].value = hm[1][j]; }); BOX.forEach((b, j) => { wg.elements[b].checked = hm[2][j] === '1'; }); form.elements.n.value = hm[3]; form.elements.d.value = hm[4]; form.elements.a.checked = !!hm[5]; }
+const boxes = () => [...form.querySelectorAll('[name=q]')];
+const state = () => '#w=' + weights().join('') + '&f=' + boxes().filter((b) => b.checked).map((b) => b.value).join('') + '&n=' + form.elements.n.value + '&d=' + form.elements.d.value + (form.elements.t.value ? '&t=' + form.elements.t.value : '');
+const H = new URLSearchParams(location.hash.slice(1)), old = location.hash.match(/^#w=([0-3]{7})([01]{3,4})([12])-(10|14)(a?)$/);
+if (old) { H.set('w', old[1]); H.set('f', [...old[2]].map((v, j) => (v === '1' ? 'opd2'[j] : '')).join('') + (old[5] ? 'k' : '')); H.set('n', old[3]); H.set('d', old[4]); }
+if (/^[0-3]{7}$/.test(H.get('w') || '')) W.forEach(([k], j) => { wg.elements['w' + k].value = H.get('w')[j]; });
+for (const b of boxes()) b.checked = (H.get('f') || '').includes(b.value);
+if (/^[12]$/.test(H.get('n') || '')) form.elements.n.value = H.get('n');
+if (/^1[04]$/.test(H.get('d') || '')) form.elements.d.value = H.get('d');
+if (/^(PREMIUM|4x4|G)$/.test(H.get('t') || '')) form.elements.t.value = H.get('t');
+$('#cl').onclick = () => { boxes().forEach((b) => { b.checked = false; }); upd(); $('#dd summary').focus(); };
+document.addEventListener('click', (e) => { if (!$('#dd').contains(e.target) && matchMedia('(min-width:760px)').matches) $('#dd').open = false; });
+$('#dd').addEventListener('keydown', (e) => { if (e.key === 'Escape') { $('#dd').open = false; $('#dd summary').focus(); } });
 const upd = () => { history.replaceState(null, '', state()); $('#ms').textContent = ''; draw(); };
 wg.addEventListener('change', (e) => { if (e.target.type === 'radio') form.elements.o.value = 'w'; upd(); });
 wg.addEventListener('submit', (e) => e.preventDefault());
